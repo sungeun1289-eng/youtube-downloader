@@ -299,4 +299,5 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("setting
 
 loadSettings().catch(() => {});
 loadHistory();
+if (window.innerWidth < 480) $("urlInput").placeholder = "유튜브 주소 붙여넣기";
 $("urlInput").focus();

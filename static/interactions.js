@@ -17,7 +17,7 @@
   document.addEventListener("pointerleave", () => { mouse.inside = false; wake(); });
 
   // ---------------------------------------------------------------- 도트 필드
-  const GAP = 22, BASE_R = 1, MAX_R = 2.3, RADIUS = 150;
+  const GAP = 22, BASE_R = 1, MAX_R = 2.1, RADIUS = 150;
   const canvas = document.createElement("canvas");
   canvas.className = "dot-field";
   canvas.setAttribute("aria-hidden", "true");
@@ -40,7 +40,7 @@
     // 스크롤해도 점이 페이지와 함께 움직이는 것처럼 보이도록 오프셋
     const oy = -(window.scrollY % GAP);
     const R2 = RADIUS * RADIUS;
-    ctx.fillStyle = "#d6d3ce";
+    ctx.fillStyle = "#e4e1dc";
     ctx.beginPath();
     for (let y = GAP / 2 + oy; y < H + GAP; y += GAP) {
       for (let x = GAP / 2; x < W + GAP; x += GAP) {
@@ -66,7 +66,7 @@
           if (d >= RADIUS) continue;
           const t = 1 - d / RADIUS, e = t * t * (3 - 2 * t);
           const r = BASE_R + (MAX_R - BASE_R) * e * influence;
-          ctx.fillStyle = `rgba(140, 136, 130, ${0.6 * e * e * influence})`;
+          ctx.fillStyle = `rgba(150, 146, 140, ${0.38 * e * e * influence})`;
           ctx.beginPath();
           ctx.arc(x, y, r, 0, Math.PI * 2);
           ctx.fill();
